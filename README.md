@@ -4,55 +4,71 @@ orbit tags your git branches (main, release, feature, branch, bug), attaches the
 
 This repository only holds the app's installers and its update feed (`latest.json`, read by installed apps). This page is rewritten at each release.
 
-## orbit 0.9.4 (beta)
+## orbit 0.9.5 (beta)
 
-Released 2026-12-07: [release page](https://github.com/Industrieh/orbit-releases/releases/tag/v0.9.4).
+Released 2026-12-08: [release page](https://github.com/Industrieh/orbit-releases/releases/tag/v0.9.5).
 
 | System | Download |
 |---|---|
-| Linux x64 | [.deb](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.4/orbit_0.9.4_amd64.deb) (Debian, Ubuntu) · [.rpm](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.4/orbit-0.9.4-1.x86_64.rpm) (Fedora, openSUSE) · [AppImage](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.4/orbit_0.9.4_amd64.AppImage) (any distribution) |
-| Linux arm64 | [.deb](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.4/orbit_0.9.4_arm64.deb) (Debian, Ubuntu) · [.rpm](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.4/orbit-0.9.4-1.aarch64.rpm) (Fedora, openSUSE) |
-| macOS, Apple silicon (M1, M2…) | [.dmg](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.4/orbit_0.9.4_aarch64.dmg) |
-| macOS, Intel | [.dmg](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.4/orbit_0.9.4_x64.dmg) |
-| Windows x64 | [installer (.exe)](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.4/orbit_0.9.4_x64-setup.exe) · [.msi](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.4/orbit_0.9.4_x64_en-US.msi) |
+| Linux x64 | [.deb](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.5/orbit_0.9.5_amd64.deb) (Debian, Ubuntu) · [.rpm](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.5/orbit-0.9.5-1.x86_64.rpm) (Fedora, openSUSE) · [AppImage](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.5/orbit_0.9.5_amd64.AppImage) (any distribution) |
+| Linux arm64 | [.deb](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.5/orbit_0.9.5_arm64.deb) (Debian, Ubuntu) · [.rpm](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.5/orbit-0.9.5-1.aarch64.rpm) (Fedora, openSUSE) |
+| macOS, Apple silicon (M1, M2…) | [.dmg](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.5/orbit_0.9.5_aarch64.dmg) |
+| macOS, Intel | [.dmg](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.5/orbit_0.9.5_x64.dmg) |
+| Windows x64 | [installer (.exe)](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.5/orbit_0.9.5_x64-setup.exe) · [.msi](https://github.com/Industrieh/orbit-releases/releases/download/v0.9.5/orbit_0.9.5_x64_en-US.msi) |
 
 orbit needs **git**, and your usual access (SSH or HTTPS) to your remotes.
 
 ### Release notes
 
-#### What's new
+#### Jira sync
 
-##### Ticket tracking
-- **Track your tickets in orbit.** Give each ticket a status, a type, an estimate, a sprint, a due date and fields of your own. Set it up per project in its own settings window: statuses, types and fields, put in order by dragging. Save a setup as a template and share it as a file.
-- **A table and a board.** The Tickets page shows the tracked tickets as a table or as a board with one column per status: drag a card to change its status. In the table, tick several rows to change their status, type, sprint or due date at once.
-- **Statuses that move on their own.** Automations move a ticket when it is tracked, when its branch moves, and when a Preprod or Prod release ships it. Each stage gets the date of the git tag that shipped it.
-- **Since when, and what moved.** Cards and rows show how long a ticket has had its status. A ticket that stays in progress too long needs attention.
-- **The Overview page.** See where every ticket stands, and what moved or is new since your last meeting. Copy it as a summary to paste in Teams or a mail, or export it and the tickets as PDF, Excel, CSV or HTML. An exported Excel file can be imported back: tick the columns to apply. You can keep a ticket out of the exports and the summary.
+orbit can now read your tickets from Jira (Cloud or Server / Data Center). It only reads: nothing is ever written to Jira.
 
-##### The app
-- **Instant updates.** The app watches your repositories and refreshes as soon as one changes, without waiting for the next check.
-- **A badge on the app's icon** shows how many branches need a rebase, across your projects. It is on the Dock on macOS, the launcher on Linux and the taskbar on Windows. The tray says which project needs what.
-- **Act from the notifications.** When branches have new commits to pull or fell behind their parent, the notification offers *Pull* or *Rebase now* (Linux, Windows).
-- **Pull requests and the repository, one click away.** A branch's details, its right-click menu and the Branch menu open its pull requests or a new one into its parent, on GitHub, GitLab or Bitbucket. Branches that exist only on origin get the link too. Open the repository in your editor or a terminal (pick which in *Settings › Open in*).
-- **View and Branch menus** in the menu bar, and native confirmation dialogs before destructive actions.
-- **Open a project by dropping its folder** on the window, from the file manager too. The start view is redone, with a tile per recent project.
-- **Drag a ticket out of the app** to paste its link elsewhere (Discord, a mail…).
-- **A cleaner look.** Clearer surfaces, more contrast in the light theme, and sharp text in scrolling areas on Linux. The sidebar is lighter, with a *Keyboard shortcuts* button.
+- **Connect a Jira site** in Settings › Tracking › Sources: its address, your e-mail (Cloud) and a token. The token is tested, then kept in your system's keychain, never in a file, and never shown again.
+- **Choose what to follow**: the tickets linked to your branches, plus a JQL query you can test.
+- **Map the fields**: which Jira field fills each orbit field, and what each Jira status and issue type means here. orbit guesses everything from the site, so you only fix what is wrong.
+- **Sync**: orbit reads Jira when the project opens and tells you if something changed (Review / Later), or on demand with **Sync** (Overview, Tickets). The sync window shows each difference. Pick what to take and which new tickets to add, then apply it as one change, undone with a single Undo. A difference you leave unticked stays quiet until Jira changes it again.
+- **Assignee**: a new Assignee field. You'll find it on cards and the board, as a column of the table (with a filter and Group by assignee), in the exports and the Excel import, and in the summary. A synced ticket says where it came from: "From Jira · synced 10 min ago".
 
-##### Changed
-- `1` `2` `3` `4` no longer switch pages. They clashed with other parts of the app: use `[` `]` or the header's tabs. Tree or Lanes is now picked in a small switch at the top left of the graph.
+#### A cleaner, more consistent interface
 
-#### Under the hood
+- **Simpler header**: search, Rebase, Push, Pull and Undo / Redo stay. Keyboard shortcuts and the connection's state move to a **⋯** menu. **Hide merged** now sits next to Tree / Lanes over the graph, and reads "Merged hidden" while on.
+- **One set of icons** drawn the same everywhere, instead of text symbols that looked different from one font to another.
+- **Buttons, counts and dialogs** now look and behave the same on every page.
+- **Keyboard focus**: one clear focus ring when you use Tab. Dialogs, the ticket drawer, the calendar and menus take the focus, keep Tab inside, close with Escape (even from a field) and give the focus back when they close.
+- **Desktop conventions**: text no longer gets selected when you drag across the app (fields and copyable text still can be); clickable things keep the hand cursor; the browser's right-click menu is gone.
+- **Launch at login** is now asked at the first launch, instead of being turned on without asking.
 
-- An older orbit no longer erases what a newer one wrote in `.orbit-data.json`.
+#### Faster and more reliable
+
+- **About half the git work** for each refresh, so big repositories load and refresh faster.
+- **Lighter file watching**: orbit no longer leaks system resources while it watches your repositories, and it slows down for projects you aren't looking at.
+- **No more hangs**: a git command that hangs (a dead network, a hook) is stopped after a while, git never asks for a password in the background, and a call to orbit's core that never answers fails instead of waiting forever.
+- **Clean quit and updates**: orbit lets its core finish before quitting or installing an update.
+- **Tabs are isolated**: a problem in one project's tab no longer affects the others, and each tab keeps its own dialogs and focus.
+- **Emoji**: a branch name or commit message with an emoji can no longer break the connection between the app and its core.
+
+#### Windows
+
+Windows is now fully supported, and checked on Windows at every change:
+
+- *Move Tab to New Window* and *Tracking* no longer freeze the app.
+- *Tracking* now opens on Windows (it never did), and from a subfolder of a repository on every system.
+- `[` and `]` typed with AltGr (on a French keyboard, for example) switch tabs, like Option symbols on a Mac.
+- Your home folder shows as `~`.
+
+#### Fixes
+
+- Pressing `[` or `]` quickly (or holding the key) no longer skips a tab change.
+- Tab moves between the buttons of the Rebase, Push and Clean up dialogs again.
 
 ## Install
 
 ### Linux
 
-- `.deb`: `sudo apt install ./orbit_0.9.4_amd64.deb`
-- `.rpm`: `sudo dnf install ./orbit-0.9.4-1.x86_64.rpm`
-- AppImage: `chmod +x orbit_0.9.4_amd64.AppImage`, then run it.
+- `.deb`: `sudo apt install ./orbit_0.9.5_amd64.deb`
+- `.rpm`: `sudo dnf install ./orbit-0.9.5-1.x86_64.rpm`
+- AppImage: `chmod +x orbit_0.9.5_amd64.AppImage`, then run it.
 
 On arm64, take the `arm64` / `aarch64` file instead. On GNOME, the tray icon needs the AppIndicator extension (on by default on Ubuntu).
 
